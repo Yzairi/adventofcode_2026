@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::{fs};
+use std::fs;
 
 // https://adventofcode.com/2026/day/1
 
@@ -15,42 +15,41 @@ fn main() {
 
     let mut _dict: HashMap<u32, u32> = HashMap::new();
 
-    for i in input{
-        if !_dict.contains_key(&i){
+    for i in input {
+        if !_dict.contains_key(&i) {
             _dict.insert(i, 1);
-        }
-        else if let Some(value) = _dict.get_mut(&i) {
+        } else if let Some(value) = _dict.get_mut(&i) {
             *value += 1;
         }
     }
-    let mut _top_3 = ((0,0),(0,0),(0,0));
+    let mut _top_3 = ((0, 0), (0, 0), (0, 0));
 
-    for i in _dict{
-        if i.1 >_top_3.0.1{
+    for i in _dict {
+        if i.1 > _top_3.0.1 {
             _top_3.2.0 = _top_3.1.0;
             _top_3.2.1 = _top_3.1.1;
-            
+
             _top_3.1.0 = _top_3.0.0;
             _top_3.1.1 = _top_3.0.1;
-            
+
             _top_3.0.0 = i.0;
             _top_3.0.1 = i.1;
             continue;
         }
-        if i.1 >_top_3.1.1{
+        if i.1 > _top_3.1.1 {
             _top_3.2.0 = _top_3.1.0;
             _top_3.2.1 = _top_3.1.1;
-            
+
             _top_3.1.0 = i.0;
             _top_3.1.1 = i.1;
             continue;
         }
-        if i.1 >_top_3.2.1{
+        if i.1 > _top_3.2.1 {
             _top_3.2.0 = i.0;
             _top_3.2.1 = i.1;
         }
     }
 
-    let (top1,top2,top3) = _top_3;
-    println!("{} ",top1.0 *top2.0 * top3.0);
+    let (top1, top2, top3) = _top_3;
+    println!("{} ", top1.0 * top2.0 * top3.0);
 }
