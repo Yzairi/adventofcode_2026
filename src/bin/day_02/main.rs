@@ -10,7 +10,7 @@ fn calculate_dist(input: &str) {
     let mut _somme: i32 = 0;
     let _pattern: [char; 12] = [ 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v','r'];
     for i in 0..input.len() {
-        println!("{}", input[i]);
+        // println!("{}", input[i]);
     // println!("{}", _somme);
     }
 }
